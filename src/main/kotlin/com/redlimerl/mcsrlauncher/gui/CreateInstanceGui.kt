@@ -4,13 +4,16 @@ import com.redlimerl.mcsrlauncher.data.device.DeviceOSType
 import com.redlimerl.mcsrlauncher.data.instance.BasicInstance
 import com.redlimerl.mcsrlauncher.data.instance.LWJGLVersionData
 import com.redlimerl.mcsrlauncher.data.meta.MetaUniqueID
+import com.redlimerl.mcsrlauncher.data.meta.file.JavaMetaFile
 import com.redlimerl.mcsrlauncher.data.meta.mod.SpeedrunModMeta
 import com.redlimerl.mcsrlauncher.gui.component.GameVersionsPanel
 import com.redlimerl.mcsrlauncher.gui.component.InstanceGroupComboBox
 import com.redlimerl.mcsrlauncher.instance.mod.ModCategory
 import com.redlimerl.mcsrlauncher.instance.mod.ModDownloadMethod
+import com.redlimerl.mcsrlauncher.launcher.GameAssetManager
 import com.redlimerl.mcsrlauncher.launcher.IconManager
 import com.redlimerl.mcsrlauncher.launcher.InstanceManager
+import com.redlimerl.mcsrlauncher.launcher.MetaManager
 import com.redlimerl.mcsrlauncher.util.*
 import kotlinx.serialization.json.Json
 import java.awt.BorderLayout
@@ -23,6 +26,7 @@ import javax.swing.ImageIcon
 import javax.swing.JDialog
 import javax.swing.JFrame
 import javax.swing.JOptionPane
+import kotlin.io.path.absolutePathString
 import kotlin.io.path.exists
 import kotlin.io.path.nameWithoutExtension
 
@@ -123,6 +127,22 @@ class CreateInstanceGui(parent: JFrame) : CreateInstanceDialog(parent) {
                     instance.installRecommendedSpeedrunMods(this, SpeedrunModMeta.VERIFIED_MODS, ModCategory.RANDOM_SEED, ModDownloadMethod.DOWNLOAD_RECOMMENDS, false)
                     instance.options.autoModUpdates = true
                     instance.options.jvmArguments = "-XX:CompileCommand=exclude,io/netty/util/internal/ReferenceCountUpdater,retryRelease0"
+
+                    val metaUniqueID = MetaUniqueID.JAVA_METAS.find { MetaManager.getMetaName(it) == "Adoptium Java" }!!
+                    val majorVersion = 25
+                    val meta = MetaManager.getVersionMeta<JavaMetaFile>(metaUniqueID, "java$majorVersion") ?: throw IllegalStateException("Adoptium Java JDK $majorVersion does not exist in meta")
+                    this.properties["download-java-version"] = "25.0.5+2"
+
+                    try {
+                        meta.install(this)
+                    } catch (e: IllegalStateException) {
+                        // java dir already exists
+                    }
+
+                    instance.options.useLauncherJavaOption = false
+                    val javaFolder = GameAssetManager.JAVA_PATH.resolve(meta.runtimes.find { it.runtimeOS.isOn() }!!.name)
+                    instance.options.javaPath = JavaUtils.toJavaExecutePath(javaFolder)!!.absolutePathString()
+
                     instance.save()
                     launch()
                 }

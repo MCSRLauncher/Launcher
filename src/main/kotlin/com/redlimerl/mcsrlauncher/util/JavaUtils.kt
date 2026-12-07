@@ -29,7 +29,7 @@ object JavaUtils {
         return if (DeviceOSType.WINDOWS.isOn()) "javaw.exe" else "java"
     }
 
-    private fun toJavaExecutePath(path: Path): Path? {
+    fun toJavaExecutePath(path: Path): Path? {
         var basicPath = path
         if (basicPath.name != "bin") basicPath = basicPath.resolve("bin")
         var file = basicPath.resolve(javaExecutableName()).toFile()
