@@ -508,6 +508,7 @@ class InstanceOptionGui(parent: Window, private val instance: BasicInstance) : I
         toolscreenVersionCombo.isEnabled = false
         toolscreenHomepage.isEnabled = false
         toolscreenUpdateCheckbox.isEnabled = false
+        toolscreenCompatibilityCheckbox.isEnabled = false
         object : LauncherWorker(this@InstanceOptionGui, I18n.translate("message.loading")) {
             override fun work(dialog: JDialog) {
                 val toolscreenMeta = MetaManager.getVersionMeta<SpeedrunToolsMetaFile>(MetaUniqueID.SPEEDRUN_TOOLS, "toolscreen_exe", this)
@@ -569,6 +570,13 @@ class InstanceOptionGui(parent: Window, private val instance: BasicInstance) : I
                         instance.options.autoToolscreenUpdates = toolscreenUpdateCheckbox.isSelected
                         toolscreenVersionCombo.isEnabled = !instance.options.autoToolscreenUpdates
                         applyToolscreenFile()
+                        instance.save()
+                    }
+
+                    toolscreenCompatibilityCheckbox.isEnabled = toolscreenMeta.tool.shouldApply() == true
+                    toolscreenCompatibilityCheckbox.isSelected = instance.options.toolscreenCompatibilityMode
+                    toolscreenCompatibilityCheckbox.addActionListener {
+                        instance.options.toolscreenCompatibilityMode = toolscreenCompatibilityCheckbox.isSelected
                         instance.save()
                     }
                 }

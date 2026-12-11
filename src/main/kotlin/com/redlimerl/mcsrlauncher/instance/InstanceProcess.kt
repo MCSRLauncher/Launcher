@@ -3,6 +3,7 @@ package com.redlimerl.mcsrlauncher.instance
 import com.redlimerl.mcsrlauncher.MCSRLauncher
 import com.redlimerl.mcsrlauncher.data.device.DeviceOSType
 import com.redlimerl.mcsrlauncher.data.instance.BasicInstance
+import com.redlimerl.mcsrlauncher.data.instance.LWJGLVersionData
 import com.redlimerl.mcsrlauncher.data.meta.LauncherTrait
 import com.redlimerl.mcsrlauncher.data.meta.MetaUniqueID
 import com.redlimerl.mcsrlauncher.data.meta.file.*
@@ -153,8 +154,18 @@ class InstanceProcess(val instance: BasicInstance) {
             }
         }
 
-        val lwjglMetaFile = MetaManager.getVersionMeta<LWJGLMetaFile>(instance.lwjglVersion.type, instance.lwjglVersion.version, worker)
-            ?: throw IllegalStateException("LWJGL ${instance.lwjglVersion.version} is not found")
+        var lwjglVersion = instance.lwjglVersion
+        if (instance.options.toolscreenCompatibilityMode) {
+            val minecraftVersion = MetaManager.getVersionMeta<MinecraftMetaFile>(MetaUniqueID.MINECRAFT, instance.minecraftVersion)
+                ?: throw IllegalStateException("${MetaUniqueID.MINECRAFT.value} version is not found")
+            val lwjglRequire = minecraftVersion.requires.first()
+            if (lwjglRequire.suggests != null) {
+                lwjglVersion = LWJGLVersionData(lwjglRequire.uid, lwjglRequire.suggests)
+            }
+        }
+
+        val lwjglMetaFile = MetaManager.getVersionMeta<LWJGLMetaFile>(lwjglVersion.type, lwjglVersion.version, worker)
+            ?: throw IllegalStateException("LWJGL ${lwjglVersion.version} is not found")
         lwjglMetaFile.libraries.filter { it.shouldApply() }.forEach { libraryMap.add(it.toInstanceLibrary()) }
 
         val fabric = instance.fabricVersion

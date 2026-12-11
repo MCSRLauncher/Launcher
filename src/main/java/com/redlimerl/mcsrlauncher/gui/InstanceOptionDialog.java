@@ -51,6 +51,7 @@ public class InstanceOptionDialog extends JDialog {
     public JButton pacemanHomepage;
     public JCheckBox pacemanUpdateCheckbox;
     public JButton instanceIconButton;
+    public JCheckBox toolscreenCompatibilityCheckbox;
 
     public InstanceOptionDialog(Window window) {
         super(window);
@@ -278,7 +279,7 @@ public class InstanceOptionDialog extends JDialog {
         final JSeparator separator8 = new JSeparator();
         panel15.add(separator8, new GridConstraints(8, 0, 1, 1, GridConstraints.ANCHOR_CENTER, GridConstraints.FILL_HORIZONTAL, GridConstraints.SIZEPOLICY_WANT_GROW, GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
         final JPanel panel19 = new JPanel();
-        panel19.setLayout(new GridLayoutManager(2, 4, new Insets(0, 0, 0, 0), -1, -1));
+        panel19.setLayout(new GridLayoutManager(2, 6, new Insets(0, 0, 0, 0), -1, -1));
         panel15.add(panel19, new GridConstraints(5, 0, 1, 1, GridConstraints.ANCHOR_CENTER, GridConstraints.FILL_BOTH, GridConstraints.SIZEPOLICY_CAN_SHRINK | GridConstraints.SIZEPOLICY_CAN_GROW, GridConstraints.SIZEPOLICY_CAN_SHRINK | GridConstraints.SIZEPOLICY_CAN_GROW, null, null, null, 0, false));
         toolscreenCheckbox = new JCheckBox();
         toolscreenCheckbox.setText("text.tool_toggle.toolscreen");
@@ -287,10 +288,13 @@ public class InstanceOptionDialog extends JDialog {
         panel19.add(toolscreenVersionCombo, new GridConstraints(0, 1, 1, 1, GridConstraints.ANCHOR_WEST, GridConstraints.FILL_NONE, GridConstraints.SIZEPOLICY_FIXED, GridConstraints.SIZEPOLICY_FIXED, null, null, new Dimension(100, -1), 0, false));
         toolscreenHomepage = new JButton();
         toolscreenHomepage.setText("text.about");
-        panel19.add(toolscreenHomepage, new GridConstraints(0, 3, 1, 1, GridConstraints.ANCHOR_EAST, GridConstraints.FILL_NONE, GridConstraints.SIZEPOLICY_FIXED, GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        panel19.add(toolscreenHomepage, new GridConstraints(0, 5, 1, 1, GridConstraints.ANCHOR_EAST, GridConstraints.FILL_NONE, GridConstraints.SIZEPOLICY_FIXED, GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
         toolscreenUpdateCheckbox = new JCheckBox();
         toolscreenUpdateCheckbox.setText("text.check_download_updates");
-        panel19.add(toolscreenUpdateCheckbox, new GridConstraints(1, 2, 1, 2, GridConstraints.ANCHOR_EAST, GridConstraints.FILL_NONE, GridConstraints.SIZEPOLICY_CAN_SHRINK | GridConstraints.SIZEPOLICY_CAN_GROW, GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        panel19.add(toolscreenUpdateCheckbox, new GridConstraints(1, 4, 1, 2, GridConstraints.ANCHOR_EAST, GridConstraints.FILL_NONE, GridConstraints.SIZEPOLICY_CAN_SHRINK | GridConstraints.SIZEPOLICY_CAN_GROW, GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        toolscreenCompatibilityCheckbox = new JCheckBox();
+        toolscreenCompatibilityCheckbox.setText("text.compatibility_mode");
+        panel19.add(toolscreenCompatibilityCheckbox, new GridConstraints(1, 2, 1, 2, GridConstraints.ANCHOR_EAST, GridConstraints.FILL_NONE, GridConstraints.SIZEPOLICY_CAN_SHRINK | GridConstraints.SIZEPOLICY_CAN_GROW, GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
         final JSeparator separator9 = new JSeparator();
         panel15.add(separator9, new GridConstraints(6, 0, 1, 1, GridConstraints.ANCHOR_CENTER, GridConstraints.FILL_HORIZONTAL, GridConstraints.SIZEPOLICY_WANT_GROW, GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
         final JPanel panel20 = new JPanel();
