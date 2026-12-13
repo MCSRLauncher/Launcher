@@ -22,6 +22,12 @@ data class InstanceLibrary(
                     return@forEach
                 }
 
+                // add all lwjgl libraries, used due to -mojang suffix
+                if (group.first().artifact.startsWith("org.lwjgl:")) {
+                    result.addAll(group)
+                    return@forEach
+                }
+
                 val versioned = group.mapNotNull { it.version.toVersionOrNull(false)?.let { v -> it to v } }
 
                 if (versioned.isEmpty()) {
